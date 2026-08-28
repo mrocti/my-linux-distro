@@ -1,8 +1,9 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 name: R-OS
 description: My custom KDE Linux distro
 base-image: ghcr.io/ublue-os/kinoite-main
 image-version: latest
-blue-build-store-cache: true
 
 modules:
   - type: files
@@ -14,3 +15,8 @@ modules:
       - fastfetch
       - vlc
       - htop
+
+  - type: default-flatpaks
+    notify: true
+    system:
+      install: []
