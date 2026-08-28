@@ -31,10 +31,8 @@ jobs:
 
       - name: Install BlueBuild CLI
         run: |
-          curl -Lo /tmp/bluebuild.tar.gz https://github.com/blue-build/cli/releases/latest/download/bluebuild-x86_64-unknown-linux-musl.tar.gz
-          tar -xzf /tmp/bluebuild.tar.gz -C /tmp
-          sudo mv /tmp/bluebuild /usr/local/bin/bluebuild
-          sudo chmod +x /usr/local/bin/bluebuild
+          curl -fsSL https://raw.githubusercontent.com/blue-build/cli/main/install.sh | bash
+          sudo mv ~/.local/bin/bluebuild /usr/local/bin/bluebuild || sudo mv ./bin/bluebuild /usr/local/bin/bluebuild || true
 
       - name: Build and Push Image
         run: |
