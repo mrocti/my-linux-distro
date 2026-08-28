@@ -11,8 +11,3 @@ modules:
       - fastfetch
       - vlc
       - htop
-
-  - type: default-flatpaks
-    notify: true
-    system:
-      install: []
