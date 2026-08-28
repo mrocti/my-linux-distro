@@ -1,6 +1,6 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-name: R-OS
+name: r-os
 description: My custom KDE Linux distro
 base-image: ghcr.io/ublue-os/kinoite-main
 image-version: latest
