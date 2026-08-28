@@ -5,7 +5,7 @@ on:
       - "README.md"
       - ".vscode/**"
   schedule:
-    - cron: "00 06 * * *" # build daily at 06:00 UTC
+    - cron: "00 06 * * *"
   workflow_dispatch:
 
 jobs:
@@ -28,5 +28,7 @@ jobs:
           recipe: ${{ matrix.recipe }}
           registry_token: ${{ github.token }}
           pr_event_number: ${{ github.event.number }}
-          cli_args: "--no-sign"
           maximize_build_space: true
+          squash: false
+        env:
+          COSIGN_EXPERIMENTAL: "0"
